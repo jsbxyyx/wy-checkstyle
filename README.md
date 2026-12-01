@@ -10,6 +10,20 @@ The check reports fully qualified Java type references that can be replaced with
 - Checkstyle 10.12.0
 - Current release: `2.0.0`
 
+## Java 8 compatibility
+
+The `main` branch targets Java 17. If your project or Checkstyle runtime must use Java 8, use the dedicated [`jdk8` branch](https://github.com/jsbxyyx/wy-checkstyle/tree/jdk8), which maintains the Java 8-compatible version of this check.
+
+Clone the repository and switch to the Java 8 branch:
+
+```bash
+git clone https://github.com/jsbxyyx/wy-checkstyle.git
+cd wy-checkstyle
+git switch jdk8
+```
+
+The `jdk8` branch has its own README with Java 8 build and usage instructions. Its dependency and build configuration are maintained separately from `main`.
+
 ## What the check reports
 
 For example, this reference can be simplified:
