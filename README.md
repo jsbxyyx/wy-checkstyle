@@ -6,9 +6,9 @@ The check reports fully qualified Java type references that can be replaced with
 
 ## Compatibility
 
-- Java 8 or later (the project is compiled with Java 8 source and target compatibility).
-- Built against Checkstyle 9.3.
-- Current project version: `2.0.0-jdk8`.
+- Java 17
+- Checkstyle 10.12.0
+- Current release: `2.0.0`
 
 ## What the check reports
 
@@ -40,7 +40,7 @@ A fully qualified name is retained when another type with the same simple name i
 
 ## Configure the check
 
-Make the built artifact available on the classpath used to run Checkstyle, then add the check under `TreeWalker` in your Checkstyle configuration:
+Make the artifact available on the classpath used to run Checkstyle, then add the check under `TreeWalker` in your Checkstyle configuration:
 
 ```xml
 <module name="TreeWalker">
@@ -54,25 +54,11 @@ The check is implemented by:
 
 ## Build
 
-Use JDK 8 to run Maven. In particular, the Spotless formatter used by this project relies on javac internals and may fail with newer JDKs due to Java module-access restrictions.
-
-On macOS/Linux (or Git Bash on Windows), with the Temurin JDK 8 installation shown below:
+Use JDK 17 to build this branch:
 
 ```bash
-export JAVA_HOME="$HOME/.jdks/temurin-1.8.0_442"
-export PATH="$JAVA_HOME/bin:$PATH"
-
-./mvnw -version
 ./mvnw clean test
-./mvnw clean package -DskipTests
-```
-
-On Windows Command Prompt, set `JAVA_HOME` to your JDK 8 installation and add `%JAVA_HOME%\bin` to `PATH`, then run:
-
-```bat
-mvnw.cmd -version
-mvnw.cmd clean test
-mvnw.cmd clean package -DskipTests
+./mvnw clean package
 ```
 
 The package phase produces the binary, sources, and Javadoc JARs under `target/`.
@@ -82,16 +68,16 @@ The package phase produces the binary, sources, and Javadoc JARs under `target/`
 Publishing is configured through the Sonatype Central Maven Publishing Plugin. Configure the matching server credentials in your Maven `settings.xml`, then run:
 
 ```bash
-./mvnw -s "$HOME/.m2/settings.xml" clean deploy -DskipTests
+./mvnw -s "$HOME/.m2/settings.xml" clean deploy
 ```
 
 On Windows Command Prompt:
 
 ```bat
-mvnw.cmd -s "%USERPROFILE%\.m2\settings.xml" clean deploy -DskipTests
+mvnw.cmd -s "%USERPROFILE%\\.m2\\settings.xml" clean deploy
 ```
 
-Run the deploy command only when you intend to publish a release. It requires valid Central credentials and should be run with JDK 8.
+Run the deploy command only when you intend to publish a release. It requires valid Central credentials.
 
 ## License
 
